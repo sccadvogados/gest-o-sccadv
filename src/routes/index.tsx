@@ -59,21 +59,30 @@ function isClientIncomplete(client: {
 
 function ClientsPage() {
   const [term, setTerm] = useState("");
-  const [onlyIncomplete, setOnlyIncomplete] = useState(false);
-    const { data: contractCounts, isLoading: contractCountsLoading } = useQuery({
-    queryKey: ["contract-counts"],
-        queryFn: async () => {
+    const [captacao, setCaptacao] = useState("todas");
+  const [pagamento, setPagamento] = useState("todas");
+  const [modalidade, setModalidade] = useState("todas");
+  type ContratoResumo = { client_id: string; captacao: string | null; payment_method: string | null; modality: string | null };
+  const { data: contractData, isLoading: contractCountsLoading } = useQuery({
+    queryKey: ["contract-counts", "filtros"],
+    queryFn: async () => {
       const { data, error } = await officeDatabase(supabase)
         .from("contracts")
-        .select("client_id")
+        .select("client_id, captacao, payment_method, modality")
         .eq("situacao", "ativo")
         .eq("rascunho", false);
       if (error) throw error;
       const counts: Record<string, number> = {};
-      for (const row of data ?? []) counts[row.client_id] = (counts[row.client_id] ?? 0) + 1;
-      return counts;
+      const porCliente: Record<string, ContratoResumo[]> = {};
+      for (const row of (data ?? []) as unknown as ContratoResumo[]) {
+        counts[row.client_id] = (counts[row.client_id] ?? 0) + 1;
+        (porCliente[row.client_id] ??= []).push(row);
+      }
+      return { counts, porCliente };
     },
   });
+  const contractCounts = contractData?.counts;
+  const filtrandoContrato = captacao !== "todas" || pagamento !== "todas" || modalidade !== "todas";
 
 
     // Clientes que este usuário já abriu (os demais ganham a etiqueta "Novo").
