@@ -112,7 +112,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={alternarValoresOcultos}
               aria-label={valoresOcultos ? "Mostrar valores" : "Ocultar valores"}
               aria-pressed={valoresOcultos}
-                            className="grid size-9 place-items-center rounded-full text-muted-foreground/40 transition-colors active:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+                                                        title={valoresOcultos ? "Mostrar Valores" : "Ocultar Valores"}
+                            className="grid size-9 place-items-center rounded-full text-muted-foreground/40 transition-colors hover:bg-[#F4EDE4] hover:text-muted-foreground/80 active:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {valoresOcultos ? <EyeOff className="size-[18px]" strokeWidth={1.75} /> : <Eye className="size-[18px]" strokeWidth={1.75} />}
             </button>
