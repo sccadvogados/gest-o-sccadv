@@ -164,7 +164,7 @@ export function Indicadores() {
         <Kpi titulo="Resultado do Escritório" cor="#C08A5E" valor={formatCurrency(resultado)} perigo={resultado < 0}
           detalhe={`Retenção ${formatCurrency(retencao)} − despesas ${formatCurrency(despesas)}`}
           dica="Quanto a retenção do mês cobre das despesas do escritório (marketing, serviços, nota fiscal, impostos e outras)." />
-        <Kpi titulo="Custo por Cliente Captado" cor="#7D8BA0" valor={custoPorCliente == null ? "—" : formatCurrency(custoPorCliente)}
+                <Kpi titulo="Custo por Cliente Captado" cor="#7D8BA0" valor={custoPorCliente == null ? "—" : formatCurrency(custoPorCliente)} onClick={() => setDetalheAberto("custo")}
                     detalhe={`Marketing ${formatCurrency(marketing)} ÷ ${novosTrafego.length} contrato${novosTrafego.length === 1 ? "" : "s"} de Tráfego Pago`}
           dica="Gasto com marketing no mês dividido pelos contratos do mês com captação Tráfego Pago." />
         <Kpi titulo="Inadimplência" cor="#B42318" valor={`${inadimplencia.toFixed(1).replace(".", ",")}%`} perigo={inadimplencia > 0}
