@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { BriefcaseBusiness, Filter, FolderOpen, Plus, Search } from "lucide-react";
+import { BriefcaseBusiness, FolderOpen, Plus, Search } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
@@ -58,21 +59,30 @@ function isClientIncomplete(client: {
 
 function ClientsPage() {
   const [term, setTerm] = useState("");
-  const [onlyIncomplete, setOnlyIncomplete] = useState(false);
-    const { data: contractCounts, isLoading: contractCountsLoading } = useQuery({
-    queryKey: ["contract-counts"],
-        queryFn: async () => {
+    const [captacao, setCaptacao] = useState("todas");
+  const [pagamento, setPagamento] = useState("todas");
+  const [modalidade, setModalidade] = useState("todas");
+  type ContratoResumo = { client_id: string; captacao: string | null; payment_method: string | null; modality: string | null };
+  const { data: contractData, isLoading: contractCountsLoading } = useQuery({
+    queryKey: ["contract-counts", "filtros"],
+    queryFn: async () => {
       const { data, error } = await officeDatabase(supabase)
         .from("contracts")
-        .select("client_id")
+        .select("client_id, captacao, payment_method, modality")
         .eq("situacao", "ativo")
         .eq("rascunho", false);
       if (error) throw error;
       const counts: Record<string, number> = {};
-      for (const row of data ?? []) counts[row.client_id] = (counts[row.client_id] ?? 0) + 1;
-      return counts;
+      const porCliente: Record<string, ContratoResumo[]> = {};
+      for (const row of (data ?? []) as unknown as ContratoResumo[]) {
+        counts[row.client_id] = (counts[row.client_id] ?? 0) + 1;
+        (porCliente[row.client_id] ??= []).push(row);
+      }
+      return { counts, porCliente };
     },
   });
+  const contractCounts = contractData?.counts;
+  const filtrandoContrato = captacao !== "todas" || pagamento !== "todas" || modalidade !== "todas";
 
 
     // Clientes que este usuário já abriu (os demais ganham a etiqueta "Novo").
@@ -111,7 +121,13 @@ function ClientsPage() {
       : [c.name, c.cpf_cnpj, c.email, c.phone]
           .filter(Boolean)
           .some((field) => String(field).toLowerCase().includes(search));
-    return matchesSearch && (!onlyIncomplete || isClientIncomplete(c));
+        if (!matchesSearch) return false;
+    if (!filtrandoContrato) return true;
+    return (contractData?.porCliente[c.id] ?? []).some((contrato) =>
+      (captacao === "todas" || (captacao === "nenhuma" ? !contrato.captacao || contrato.captacao === "Nenhuma" : contrato.captacao === captacao)) &&
+      (pagamento === "todas" || contrato.payment_method === pagamento) &&
+      (modalidade === "todas" || contrato.modality === modalidade),
+    );
   });
       const totalActiveProcesses = (clients ?? []).reduce(
     (total, client) => total + (contractCounts?.[client.id] ?? 0),
@@ -144,16 +160,35 @@ function ClientsPage() {
             onChange={(e) => setTerm(e.target.value)}
           />
         </div>
-        <Button
-          type="button"
-          className="w-full sm:w-auto"
-          variant={onlyIncomplete ? "default" : "outline"}
-          onClick={() => setOnlyIncomplete((current) => !current)}
-          aria-pressed={onlyIncomplete}
-                >
-          <Filter className="size-4" />
-          Somente Incompletos
-        </Button>
+                <Select value={captacao} onValueChange={setCaptacao}>
+          <SelectTrigger className="w-full sm:w-48" aria-label="Filtrar por captação"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Captações</SelectItem>
+            {["Tráfego Pago", "Indicação", "Parceria", "Prospecção Ativa", "Cliente Recorrente"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
+            <SelectItem value="nenhuma">Sem Captação</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={pagamento} onValueChange={setPagamento}>
+          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por forma de pagamento"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Formas</SelectItem>
+            {["Cartão", "PIX", "Boleto"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <Select value={modalidade} onValueChange={setModalidade}>
+          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por modalidade"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Modalidades</SelectItem>
+            <SelectItem value="parcelado">Pró-labore</SelectItem>
+            <SelectItem value="exito">Somente Êxito</SelectItem>
+            <SelectItem value="probono">Pro Bono</SelectItem>
+          </SelectContent>
+        </Select>
+        {filtrandoContrato ? (
+          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); setModalidade("todas"); }}>
+            Limpar Filtros
+          </Button>
+        ) : null}
         <div className="flex items-center justify-center gap-3 rounded-xl border border-[#E6E1D8] bg-white px-3 py-1.5 shadow-sm sm:ml-auto sm:min-w-44 sm:justify-start sm:px-4 sm:py-3">
           <div className="hidden rounded-lg bg-[#F1EEE7] p-2 sm:block">
             <BriefcaseBusiness className="size-5 text-accent" />
@@ -267,7 +302,7 @@ function ClientsPage() {
                     </TableBody>
         </Table>
         <div className="flex items-center justify-between border-t border-[#E6E1D8] bg-[#FBFAF7] px-6 py-4 text-sm text-muted-foreground">
-          <span>Exibindo {filtered.length} clientes</span>
+                    <span>{`Exibindo ${filtered.length} cliente${filtered.length === 1 ? "" : "s"}${filtrandoContrato ? " (filtro aplicado aos contratos ativos)" : ""}`}</span>
           <span>Ordenado por nome</span>
         </div>
       </div>
