@@ -174,15 +174,7 @@ function ClientsPage() {
             {["Cartão", "PIX", "Boleto"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
           </SelectContent>
         </Select>
-        <Select value={modalidade} onValueChange={setModalidade}>
-          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por modalidade"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="todas">Todas as Modalidades</SelectItem>
-            <SelectItem value="parcelado">Pró-labore</SelectItem>
-            <SelectItem value="exito">Somente Êxito</SelectItem>
-            <SelectItem value="probono">Pro Bono</SelectItem>
-          </SelectContent>
-        </Select>
+        
         {filtrandoContrato ? (
           <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); setModalidade("todas"); }}>
             Limpar Filtros
