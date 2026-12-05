@@ -23,6 +23,9 @@ const DESPESAS_ESCRITORIO = ["(D) Marketing", "(D) Serviços", "(D) Emissão de 
 
 type Contrato = {
   id: string;
+  client_id: string | null;
+  numero: number | null;
+  ano: number | null;
   created_at: string;
   rascunho: boolean;
   modality: string;
