@@ -121,7 +121,13 @@ function ClientsPage() {
       : [c.name, c.cpf_cnpj, c.email, c.phone]
           .filter(Boolean)
           .some((field) => String(field).toLowerCase().includes(search));
-    return matchesSearch && (!onlyIncomplete || isClientIncomplete(c));
+        if (!matchesSearch) return false;
+    if (!filtrandoContrato) return true;
+    return (contractData?.porCliente[c.id] ?? []).some((contrato) =>
+      (captacao === "todas" || (captacao === "nenhuma" ? !contrato.captacao || contrato.captacao === "Nenhuma" : contrato.captacao === captacao)) &&
+      (pagamento === "todas" || contrato.payment_method === pagamento) &&
+      (modalidade === "todas" || contrato.modality === modalidade),
+    );
   });
       const totalActiveProcesses = (clients ?? []).reduce(
     (total, client) => total + (contractCounts?.[client.id] ?? 0),
