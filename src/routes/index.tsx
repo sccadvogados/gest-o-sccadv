@@ -82,7 +82,7 @@ function ClientsPage() {
     },
   });
   const contractCounts = contractData?.counts;
-  const filtrandoContrato = captacao !== "todas" || pagamento !== "todas" || modalidade !== "todas";
+    const filtrandoContrato = captacao !== "todas" || pagamento !== "todas";
 
 
     // Clientes que este usuário já abriu (os demais ganham a etiqueta "Novo").
