@@ -61,7 +61,7 @@ function ClientsPage() {
   const [term, setTerm] = useState("");
     const [captacao, setCaptacao] = useState("todas");
   const [pagamento, setPagamento] = useState("todas");
-  const [modalidade, setModalidade] = useState("todas");
+  
   type ContratoResumo = { client_id: string; captacao: string | null; payment_method: string | null; modality: string | null };
   const { data: contractData, isLoading: contractCountsLoading } = useQuery({
     queryKey: ["contract-counts", "filtros"],
@@ -82,7 +82,7 @@ function ClientsPage() {
     },
   });
   const contractCounts = contractData?.counts;
-  const filtrandoContrato = captacao !== "todas" || pagamento !== "todas" || modalidade !== "todas";
+    const filtrandoContrato = captacao !== "todas" || pagamento !== "todas";
 
 
     // Clientes que este usuário já abriu (os demais ganham a etiqueta "Novo").
@@ -125,8 +125,7 @@ function ClientsPage() {
     if (!filtrandoContrato) return true;
     return (contractData?.porCliente[c.id] ?? []).some((contrato) =>
       (captacao === "todas" || (captacao === "nenhuma" ? !contrato.captacao || contrato.captacao === "Nenhuma" : contrato.captacao === captacao)) &&
-      (pagamento === "todas" || contrato.payment_method === pagamento) &&
-      (modalidade === "todas" || contrato.modality === modalidade),
+            (pagamento === "todas" || contrato.payment_method === pagamento),
     );
   });
       const totalActiveProcesses = (clients ?? []).reduce(
@@ -175,17 +174,9 @@ function ClientsPage() {
             {["Cartão", "PIX", "Boleto"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
           </SelectContent>
         </Select>
-        <Select value={modalidade} onValueChange={setModalidade}>
-          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por modalidade"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="todas">Todas as Modalidades</SelectItem>
-            <SelectItem value="parcelado">Pró-labore</SelectItem>
-            <SelectItem value="exito">Somente Êxito</SelectItem>
-            <SelectItem value="probono">Pro Bono</SelectItem>
-          </SelectContent>
-        </Select>
+        
         {filtrandoContrato ? (
-          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); setModalidade("todas"); }}>
+          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); }}>
             Limpar Filtros
           </Button>
         ) : null}
