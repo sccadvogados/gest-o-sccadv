@@ -252,12 +252,37 @@ export function Indicadores() {
   );
 }
 
-function Kpi({ titulo, valor, detalhe, cor, perigo, detalheCor, dica }: { titulo: string; valor: string; detalhe: string; cor: string; perigo?: boolean | undefined; detalheCor?: string | undefined; dica: string }) {
+function Kpi({ titulo, valor, detalhe, cor, perigo, detalheCor, dica, detalheVisivel, onClick }: { titulo: string; valor: string; detalhe: string; cor: string; perigo?: boolean | undefined; detalheCor?: string | undefined; dica: string; detalheVisivel?: boolean | undefined; onClick?: (() => void) | undefined }) {
   return (
-    <div className="panel border-t-4 p-5" style={{ borderTopColor: cor }} title={dica}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{titulo}</p>
+    <div
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onClick={onClick}
+      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } : undefined}
+      className={`panel border-t-4 p-5 ${onClick ? "cursor-pointer transition-colors hover:bg-[#FBF8F4]" : ""}`}
+      style={{ borderTopColor: cor }}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{titulo}</p>
+          <DicaProvider delayDuration={150}>
+            <Dica>
+              <DicaGatilho asChild>
+                <button type="button" aria-label={`Como é calculado: ${titulo}`} onClick={(e) => e.stopPropagation()} className="text-muted-foreground/60 transition-colors hover:text-[#0F2340]">
+                  <Info className="size-3.5" />
+                </button>
+              </DicaGatilho>
+              <DicaConteudo className="max-w-xs text-xs">
+                <p className="font-semibold">{detalhe}</p>
+                <p className="mt-1">{dica}</p>
+              </DicaConteudo>
+            </Dica>
+          </DicaProvider>
+        </div>
+        {onClick ? <ChevronRight className="size-4 text-muted-foreground/60" /> : null}
+      </div>
       <p className={`mt-2 whitespace-nowrap text-xl font-semibold tabular-nums xl:text-2xl ${perigo ? "text-[#B42318]" : "text-[#0F2340]"}`}>{valor}</p>
-      <p className="mt-1 text-xs text-muted-foreground" style={detalheCor ? { color: detalheCor } : undefined}>{detalhe}</p>
+      {detalheVisivel ? <p className="mt-1 text-xs text-muted-foreground" style={detalheCor ? { color: detalheCor } : undefined}>{detalhe}</p> : null}
     </div>
   );
 }
