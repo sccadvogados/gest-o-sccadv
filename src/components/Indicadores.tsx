@@ -169,8 +169,49 @@ export function Indicadores() {
           dica="Gasto com marketing no mês dividido pelos contratos do mês com captação Tráfego Pago." />
         <Kpi titulo="Inadimplência" cor="#B42318" valor={`${inadimplencia.toFixed(1).replace(".", ",")}%`} perigo={inadimplencia > 0}
           detalhe={`${formatCurrency(emAtraso)} vencidos e não pagos`}
-          dica="Parcelas vencidas em 2026 que ainda não foram pagas, sobre o total vencido no ano." />
+                    dica="Parcelas vencidas em 2026 que ainda não foram pagas, sobre o total vencido no ano." />
       </div>
+
+      <Dialog open={detalheAberto === "custo"} onOpenChange={(aberto) => setDetalheAberto(aberto ? "custo" : null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{`Contratos de Tráfego Pago · ${nomeMes}/${anoSel}`}</DialogTitle>
+            <DialogDescription>
+              {`Marketing ${formatCurrency(marketing)} ÷ ${novosTrafego.length} contrato${novosTrafego.length === 1 ? "" : "s"} = ${custoPorCliente == null ? "—" : formatCurrency(custoPorCliente)} por cliente.`}
+            </DialogDescription>
+          </DialogHeader>
+          {novosTrafego.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nenhum contrato com captação Tráfego Pago neste mês.</p>
+          ) : (
+            <div className="max-h-80 overflow-y-auto text-sm">
+              {novosTrafego.map((contrato, index) => {
+                const linha = (
+                  <>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-[#0F2340]">{(contrato.client_id && nomeCliente.get(contrato.client_id)) || "Cliente"}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {`${contrato.numero != null && contrato.ano != null ? `Contrato ${String(contrato.numero).padStart(3, "0")}/${contrato.ano}` : "Contrato"} · Cadastrado em ${contrato.created_at.slice(8, 10)}/${contrato.created_at.slice(5, 7)}`}
+                      </p>
+                    </div>
+                    <span className="flex items-center gap-1">
+                      <b className="whitespace-nowrap tabular-nums">{formatCurrency(Number(contrato.total_value) || 0)}</b>
+                      {contrato.client_id ? <ChevronRight className="size-4 text-muted-foreground" /> : null}
+                    </span>
+                  </>
+                );
+                const classe = `flex items-center justify-between gap-3 rounded-md px-2 py-2 ${index === novosTrafego.length - 1 ? "" : "border-b border-[#F2EFEA]"}`;
+                return contrato.client_id ? (
+                  <Link key={contrato.id} to="/clientes/$clientId" params={{ clientId: contrato.client_id }} className={`${classe} hover:bg-[#FBF8F4]`}>
+                    {linha}
+                  </Link>
+                ) : (
+                  <div key={contrato.id} className={classe}>{linha}</div>
+                );
+              })}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1.6fr_1fr]">
         <div className="panel p-5">
