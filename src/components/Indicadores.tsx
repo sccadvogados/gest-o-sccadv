@@ -95,7 +95,7 @@ export function Indicadores() {
   const novos = data.contratos.filter((contrato) => !contrato.rascunho && mesDe(contrato.created_at) === mes);
   const novosTrafego = novos.filter((contrato) => contrato.captacao === "Tráfego Pago");
   const honorariosTrafego = soma(novosTrafego.map((contrato) => Number(contrato.total_value) || 0));
-  const custoPorCliente = novos.length > 0 ? marketing / novos.length : null;
+    const custoPorCliente = novosTrafego.length > 0 ? marketing / novosTrafego.length : null;
   const retorno = marketing > 0 ? honorariosTrafego / marketing : null;
 
   // 4) Inadimplência: parcelas vencidas em 2026 até ontem
