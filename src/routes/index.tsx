@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { BriefcaseBusiness, Filter, FolderOpen, Plus, Search } from "lucide-react";
+import { BriefcaseBusiness, FolderOpen, Plus, Search } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
