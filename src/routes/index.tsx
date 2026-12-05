@@ -176,7 +176,7 @@ function ClientsPage() {
         </Select>
         
         {filtrandoContrato ? (
-          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); setModalidade("todas"); }}>
+          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); }}>
             Limpar Filtros
           </Button>
         ) : null}
