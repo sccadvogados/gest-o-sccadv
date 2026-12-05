@@ -56,7 +56,8 @@ function valorCurto(valor: number) {
 export function Indicadores() {
   const hoje = todayISO();
   const anoAtual = Number(hoje.slice(0, 4));
-  const [mes, setMes] = useState(mesDe(hoje));
+    const [mes, setMes] = useState(mesDe(hoje));
+  const [detalheAberto, setDetalheAberto] = useState<null | "custo">(null);
 
   const { data, isLoading } = useQuery({
     queryKey: ["indicadores"],
