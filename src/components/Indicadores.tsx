@@ -71,7 +71,7 @@ export function Indicadores() {
       ]);
       for (const r of [l, c, p, pa, cl]) if (r.error) throw r.error;
       return {
-        clientes: (cl.data ?? []) as Array<{ id: string; name: string }>;
+        clientes: (cl.data ?? []) as Array<{ id: string; name: string }>,
         lancamentos: (l.data ?? []) as Lancamento[],
         contratos: (c.data ?? []) as Contrato[],
         parcelas: (p.data ?? []) as Parcela[],

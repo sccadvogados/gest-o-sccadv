@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as FinanceiroRouteImport } from './routes/financeiro'
 import { Route as InicioRouteImport } from './routes/inicio'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ApiAvisosAgendaRouteImport } from './routes/api.avisos-agenda'
 import { Route as ApiAvisosPublicacoesRouteImport } from './routes/api.avisos-publicacoes'
 import { Route as ClientesClientIdRouteImport } from './routes/clientes.$clientId'
 import { Route as ClientesNovoRouteImport } from './routes/clientes.novo'
@@ -55,6 +56,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAvisosAgendaRoute = ApiAvisosAgendaRouteImport.update({
+  id: '/api/avisos-agenda',
+  path: '/api/avisos-agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAvisosPublicacoesRoute = ApiAvisosPublicacoesRouteImport.update({
   id: '/api/avisos-publicacoes',
   path: '/api/avisos-publicacoes',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/financeiro': typeof FinanceiroRoute
   '/inicio': typeof InicioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/avisos-agenda': typeof ApiAvisosAgendaRoute
   '/api/avisos-publicacoes': typeof ApiAvisosPublicacoesRoute
   '/clientes/$clientId': typeof ClientesClientIdRoute
   '/clientes/novo': typeof ClientesNovoRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/financeiro': typeof FinanceiroRoute
   '/inicio': typeof InicioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/avisos-agenda': typeof ApiAvisosAgendaRoute
   '/api/avisos-publicacoes': typeof ApiAvisosPublicacoesRoute
   '/clientes/$clientId': typeof ClientesClientIdRoute
   '/clientes/novo': typeof ClientesNovoRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/financeiro': typeof FinanceiroRoute
   '/inicio': typeof InicioRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/api/avisos-agenda': typeof ApiAvisosAgendaRoute
   '/api/avisos-publicacoes': typeof ApiAvisosPublicacoesRoute
   '/clientes/$clientId': typeof ClientesClientIdRoute
   '/clientes/novo': typeof ClientesNovoRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/inicio'
     | '/reset-password'
+    | '/api/avisos-agenda'
     | '/api/avisos-publicacoes'
     | '/clientes/$clientId'
     | '/clientes/novo'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/inicio'
     | '/reset-password'
+    | '/api/avisos-agenda'
     | '/api/avisos-publicacoes'
     | '/clientes/$clientId'
     | '/clientes/novo'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/financeiro'
     | '/inicio'
     | '/reset-password'
+    | '/api/avisos-agenda'
     | '/api/avisos-publicacoes'
     | '/clientes/$clientId'
     | '/clientes/novo'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   FinanceiroRoute: typeof FinanceiroRoute
   InicioRoute: typeof InicioRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAvisosAgendaRoute: typeof ApiAvisosAgendaRoute
   ApiAvisosPublicacoesRoute: typeof ApiAvisosPublicacoesRoute
   ClientesClientIdRoute: typeof ClientesClientIdRoute
   ClientesNovoRoute: typeof ClientesNovoRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/avisos-agenda': {
+      id: '/api/avisos-agenda'
+      path: '/api/avisos-agenda'
+      fullPath: '/api/avisos-agenda'
+      preLoaderRoute: typeof ApiAvisosAgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/avisos-publicacoes': {
       id: '/api/avisos-publicacoes'
       path: '/api/avisos-publicacoes'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   FinanceiroRoute: FinanceiroRoute,
   InicioRoute: InicioRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiAvisosAgendaRoute: ApiAvisosAgendaRoute,
   ApiAvisosPublicacoesRoute: ApiAvisosPublicacoesRoute,
   ClientesClientIdRoute: ClientesClientIdRoute,
   ClientesNovoRoute: ClientesNovoRoute,
