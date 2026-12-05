@@ -154,8 +154,8 @@ export function Indicadores() {
           detalhe={`Retenção ${formatCurrency(retencao)} − despesas ${formatCurrency(despesas)}`}
           dica="Quanto a retenção do mês cobre das despesas do escritório (marketing, serviços, nota fiscal, impostos e outras)." />
         <Kpi titulo="Custo por Cliente Captado" cor="#7D8BA0" valor={custoPorCliente == null ? "—" : formatCurrency(custoPorCliente)}
-          detalhe={`Marketing ${formatCurrency(marketing)} ÷ ${novos.length} contrato${novos.length === 1 ? "" : "s"} novo${novos.length === 1 ? "" : "s"}`}
-          dica="Gasto com marketing no mês dividido pelos contratos cadastrados no mês." />
+                    detalhe={`Marketing ${formatCurrency(marketing)} ÷ ${novosTrafego.length} contrato${novosTrafego.length === 1 ? "" : "s"} de Tráfego Pago`}
+          dica="Gasto com marketing no mês dividido pelos contratos do mês com captação Tráfego Pago." />
         <Kpi titulo="Inadimplência" cor="#B42318" valor={`${inadimplencia.toFixed(1).replace(".", ",")}%`} perigo={inadimplencia > 0}
           detalhe={`${formatCurrency(emAtraso)} vencidos e não pagos`}
           dica="Parcelas vencidas em 2026 que ainda não foram pagas, sobre o total vencido no ano." />
