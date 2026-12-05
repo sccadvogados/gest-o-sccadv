@@ -160,16 +160,35 @@ function ClientsPage() {
             onChange={(e) => setTerm(e.target.value)}
           />
         </div>
-        <Button
-          type="button"
-          className="w-full sm:w-auto"
-          variant={onlyIncomplete ? "default" : "outline"}
-          onClick={() => setOnlyIncomplete((current) => !current)}
-          aria-pressed={onlyIncomplete}
-                >
-          <Filter className="size-4" />
-          Somente Incompletos
-        </Button>
+                <Select value={captacao} onValueChange={setCaptacao}>
+          <SelectTrigger className="w-full sm:w-48" aria-label="Filtrar por captação"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Captações</SelectItem>
+            {["Tráfego Pago", "Indicação", "Parceria", "Prospecção Ativa", "Cliente Recorrente"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
+            <SelectItem value="nenhuma">Sem Captação</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={pagamento} onValueChange={setPagamento}>
+          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por forma de pagamento"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Formas</SelectItem>
+            {["Cartão", "PIX", "Boleto"].map((opcao) => <SelectItem key={opcao} value={opcao}>{opcao}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <Select value={modalidade} onValueChange={setModalidade}>
+          <SelectTrigger className="w-full sm:w-44" aria-label="Filtrar por modalidade"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="todas">Todas as Modalidades</SelectItem>
+            <SelectItem value="parcelado">Pró-labore</SelectItem>
+            <SelectItem value="exito">Somente Êxito</SelectItem>
+            <SelectItem value="probono">Pro Bono</SelectItem>
+          </SelectContent>
+        </Select>
+        {filtrandoContrato ? (
+          <Button type="button" variant="ghost" size="sm" className="w-full sm:w-auto" onClick={() => { setCaptacao("todas"); setPagamento("todas"); setModalidade("todas"); }}>
+            Limpar Filtros
+          </Button>
+        ) : null}
         <div className="flex items-center justify-center gap-3 rounded-xl border border-[#E6E1D8] bg-white px-3 py-1.5 shadow-sm sm:ml-auto sm:min-w-44 sm:justify-start sm:px-4 sm:py-3">
           <div className="hidden rounded-lg bg-[#F1EEE7] p-2 sm:block">
             <BriefcaseBusiness className="size-5 text-accent" />
