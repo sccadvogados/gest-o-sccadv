@@ -82,7 +82,8 @@ export function Indicadores() {
 
   if (isLoading || !data) return <p className="mt-8 text-center text-sm text-muted-foreground">Carregando indicadores…</p>;
 
-  const contratoPorId = new Map(data.contratos.map((contrato) => [contrato.id, contrato]));
+    const contratoPorId = new Map(data.contratos.map((contrato) => [contrato.id, contrato]));
+  const nomeCliente = new Map(data.clientes.map((cliente) => [cliente.id, cliente.name]));
   const doMes = (m: string) => data.lancamentos.filter((item) => mesDe(item.data) === m);
 
   // 1) Recebido no mês × mês anterior
