@@ -61,7 +61,7 @@ function ClientsPage() {
   const [term, setTerm] = useState("");
     const [captacao, setCaptacao] = useState("todas");
   const [pagamento, setPagamento] = useState("todas");
-  const [modalidade, setModalidade] = useState("todas");
+  
   type ContratoResumo = { client_id: string; captacao: string | null; payment_method: string | null; modality: string | null };
   const { data: contractData, isLoading: contractCountsLoading } = useQuery({
     queryKey: ["contract-counts", "filtros"],
