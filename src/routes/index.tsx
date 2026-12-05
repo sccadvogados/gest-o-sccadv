@@ -125,8 +125,7 @@ function ClientsPage() {
     if (!filtrandoContrato) return true;
     return (contractData?.porCliente[c.id] ?? []).some((contrato) =>
       (captacao === "todas" || (captacao === "nenhuma" ? !contrato.captacao || contrato.captacao === "Nenhuma" : contrato.captacao === captacao)) &&
-      (pagamento === "todas" || contrato.payment_method === pagamento) &&
-      (modalidade === "todas" || contrato.modality === modalidade),
+            (pagamento === "todas" || contrato.payment_method === pagamento),
     );
   });
       const totalActiveProcesses = (clients ?? []).reduce(
