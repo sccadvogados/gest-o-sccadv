@@ -26,6 +26,7 @@ export type Database = {
           id: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           contract_id?: string | null
@@ -77,6 +78,7 @@ export type Database = {
           profissao: string | null
           qualidade: string
         }
+        ComputedFields: never
         Insert: {
           cliente_id: string
           cpf?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           street: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cep?: string | null
           city?: string | null
@@ -222,6 +225,7 @@ export type Database = {
           total_value: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ano?: number | null
           captacao?: string | null
@@ -306,6 +310,7 @@ export type Database = {
           titulo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cliente_id?: string | null
           contrato_id?: string | null
@@ -375,6 +380,7 @@ export type Database = {
           data: string
           descricao: string
         }
+        ComputedFields: never
         Insert: {
           abrangencia: string
           data: string
@@ -402,6 +408,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -455,6 +462,7 @@ export type Database = {
           nome: string
           papel: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           email: string
@@ -486,6 +494,7 @@ export type Database = {
           tipo_cliente: string
           uf_domicilio: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -524,6 +533,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -549,6 +559,7 @@ export type Database = {
           sigla: string
           uf: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           id?: string
@@ -572,9 +583,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_admin: { Args: never; Returns: boolean }
-      is_ativo: { Args: never; Returns: boolean }
-      proximo_numero_contrato: { Args: never; Returns: string }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_ativo: { Args: Record<PropertyKey, never>; Returns: boolean }
+      proximo_numero_contrato: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
