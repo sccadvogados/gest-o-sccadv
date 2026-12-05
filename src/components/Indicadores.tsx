@@ -62,14 +62,16 @@ export function Indicadores() {
   const { data, isLoading } = useQuery({
     queryKey: ["indicadores"],
     queryFn: async () => {
-      const [l, c, p, pa] = await Promise.all([
+            const [l, c, p, pa, cl] = await Promise.all([
         db.from("lancamentos").select("data, tipo, categoria, valor, socio, contrato_id"),
-        db.from("contracts").select("id, created_at, rascunho, modality, total_value, success_fee_percent, captacao, captacao_percentual, retencao_percentual"),
+        db.from("contracts").select("id, client_id, numero, ano, created_at, rascunho, modality, total_value, success_fee_percent, captacao, captacao_percentual, retencao_percentual"),
         db.from("installments").select("amount, due_date, status, contract_id"),
         db.from("contrato_parceiros").select("contrato_id, valor"),
+        db.from("clients").select("id, name"),
       ]);
-      for (const r of [l, c, p, pa]) if (r.error) throw r.error;
+      for (const r of [l, c, p, pa, cl]) if (r.error) throw r.error;
       return {
+        clientes: (cl.data ?? []) as Array<{ id: string; name: string }>;
         lancamentos: (l.data ?? []) as Lancamento[],
         contratos: (c.data ?? []) as Contrato[],
         parcelas: (p.data ?? []) as Parcela[],
