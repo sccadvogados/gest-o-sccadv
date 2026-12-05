@@ -4,7 +4,9 @@ import { ChevronRight, Info } from "lucide-react";
 import { useState } from "react";
 import { CartesianGrid, LabelList, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tooltip as Dica, TooltipContent as DicaConteudo, TooltipProvider as DicaProvider, TooltipTrigger as DicaGatilho } from "@/components/ui/tooltip";
 import { supabase } from "@/integrations/supabase/client";
 import { formatCurrency, todayISO } from "@/lib/format";
 import { valoresEstaoOcultos } from "@/lib/valores-ocultos";
