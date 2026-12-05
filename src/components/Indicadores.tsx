@@ -159,7 +159,7 @@ export function Indicadores() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi titulo="Recebido no Mês" cor="#0F2340" valor={formatCurrency(recebido)}
           detalhe={variacao == null ? `Sem recebimentos em ${nomeAnterior}` : `${variacao >= 0 ? "▲" : "▼"} ${Math.abs(variacao).toFixed(0)}% vs. ${nomeAnterior}`}
-          detalheCor={variacao == null ? undefined : variacao >= 0 ? "#256b3a" : "#B42318"}
+                    detalheCor={variacao == null ? undefined : variacao >= 0 ? "#256b3a" : "#B42318"} detalheVisivel
           dica="Pró-labore, êxito e sucumbência que entraram no mês." />
         <Kpi titulo="Resultado do Escritório" cor="#C08A5E" valor={formatCurrency(resultado)} perigo={resultado < 0}
           detalhe={`Retenção ${formatCurrency(retencao)} − despesas ${formatCurrency(despesas)}`}
