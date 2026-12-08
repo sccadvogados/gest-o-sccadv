@@ -290,7 +290,8 @@ export function LivroCaixa() {
 
   function editar(item: Lancamento) {
     setForm({
-      id: item.id,
+            id: item.id,
+      origem: item.origem,
       data: item.data,
       tipo: item.tipo,
       categoria: item.categoria,
