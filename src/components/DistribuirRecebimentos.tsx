@@ -231,7 +231,7 @@ export function DistribuirRecebimentos({
             {totaisSocio.map(({ sigla, valor }) => (
               <div key={sigla} className="flex justify-between gap-4"><span>{NOMES_SOCIO[sigla]}</span><b className="whitespace-nowrap tabular-nums">{formatCurrency(valor)}</b></div>
             ))}
-            {totalRepasses > 0 ? <div className="flex justify-between gap-4"><span>Repasses (captação e parceiros)</span><b className="whitespace-nowrap tabular-nums">{formatCurrency(totalRepasses)}</b></div> : null}
+            {totalRepasses > 0 ? <div className="flex justify-between gap-4"><span>Captação/Parceiros</span><b className="whitespace-nowrap tabular-nums">{formatCurrency(totalRepasses)}</b></div> : null}
             <div className="flex justify-between gap-4 text-muted-foreground"><span>Fica no escritório (retenção)</span><span className="whitespace-nowrap tabular-nums">{formatCurrency(totalRetido)}</span></div>
           </div>
           <div className="space-y-2">
