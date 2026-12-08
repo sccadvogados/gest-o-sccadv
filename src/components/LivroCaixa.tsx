@@ -69,6 +69,7 @@ type Lancamento = {
 
 type Form = {
   id?: string;
+  origem?: string;
   data: string;
   tipo: "entrada" | "saida";
   categoria: string;
@@ -224,7 +225,7 @@ export function LivroCaixa() {
       if (!dados.descricao.trim()) throw new Error("Informe a descrição.");
       if (!(dados.valor > 0)) throw new Error("Informe um valor maior que zero.");
             if (dados.categoria === "(D) Distribuição de Honorários" && !dados.socio) throw new Error("Escolha o sócio da distribuição.");
-      if (["(R) Honorários de Êxito", "(R) Honorários de Sucumbência"].includes(dados.categoria) && (!dados.cliente_id || !dados.contrato_id)) {
+                  if (dados.origem !== "importacao" && ["(R) Honorários de Êxito", "(R) Honorários de Sucumbência"].includes(dados.categoria) && (!dados.cliente_id || !dados.contrato_id)) {
         throw new Error("Para êxito ou sucumbência, escolha o cliente e o contrato (assim aparece no contrato e a distribuição usa a regra certa).");
       }
       const registro = {
@@ -289,7 +290,8 @@ export function LivroCaixa() {
 
   function editar(item: Lancamento) {
     setForm({
-      id: item.id,
+            id: item.id,
+      origem: item.origem,
       data: item.data,
       tipo: item.tipo,
       categoria: item.categoria,
