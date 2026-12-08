@@ -69,6 +69,7 @@ type Lancamento = {
 
 type Form = {
   id?: string;
+  origem?: string;
   data: string;
   tipo: "entrada" | "saida";
   categoria: string;
