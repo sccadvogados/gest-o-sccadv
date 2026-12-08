@@ -232,7 +232,7 @@ export function DistribuirRecebimentos({
               <div key={sigla} className="flex justify-between gap-4"><span>{NOMES_SOCIO[sigla]}</span><b className="whitespace-nowrap tabular-nums">{formatCurrency(valor)}</b></div>
             ))}
             {totalRepasses > 0 ? <div className="flex justify-between gap-4"><span>Captação/Parceiros</span><b className="whitespace-nowrap tabular-nums">{formatCurrency(totalRepasses)}</b></div> : null}
-            <div className="flex justify-between gap-4 text-muted-foreground"><span>Fica no escritório (retenção)</span><span className="whitespace-nowrap tabular-nums">{formatCurrency(totalRetido)}</span></div>
+            <div className="flex justify-between gap-4 text-muted-foreground"><span>Retenção</span><span className="whitespace-nowrap tabular-nums">{formatCurrency(totalRetido)}</span></div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="dist-data">Data da Distribuição</Label>
